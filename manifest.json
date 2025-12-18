@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Tab Organizer",
+  "version": "1.0",
+  "description": "Agrupa abas automaticamente por domínio.",
+  "permissions": [
+    "tabs"
+  ],
+  "icons": {
+    "128": "images/icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
