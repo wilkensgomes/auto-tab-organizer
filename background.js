@@ -47,8 +47,14 @@ async function organizeTabsByDomain(windowId) {
       groups[hostname].push(tab);
     });
 
-    // 3. Ordenação: Define a ordem dos domínios (alfabética)
-    const sortedDomains = Object.keys(groups).sort();
+    // 3. Ordenação: Define a ordem dos domínios pela aba mais recente (maior ID)
+    const sortedDomains = Object.keys(groups).sort((a, b) => {
+      // Encontra o maior ID (aba mais recente) em cada grupo
+      const maxIdA = Math.max(...groups[a].map(t => t.id));
+      const maxIdB = Math.max(...groups[b].map(t => t.id));
+      // Ordena de forma ascendente: grupos com abas mais novas ficam no final (direita)
+      return maxIdA - maxIdB;
+    });
 
     // 4. Movimentação
     // O índice inicial deve ser loga após a última aba fixada
@@ -56,6 +62,11 @@ async function organizeTabsByDomain(windowId) {
 
     for (const domain of sortedDomains) {
       const groupTabs = groups[domain];
+      
+      // Ordena as abas dentro do grupo pelo ID (antigas -> novas)
+      // Garante que a aba recém-criada fique na ponta direita do grupo
+      groupTabs.sort((a, b) => a.id - b.id);
+      
       const tabIds = groupTabs.map(t => t.id);
 
       // Otimização: chrome.tabs.move aceita um array de IDs.
