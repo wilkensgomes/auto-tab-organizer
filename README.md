@@ -1,3 +1,6 @@
+![Letreiro Promocional](/images/bloco-promocional-letreiro/1400x560.png)
+
+
 # Auto Tab Organizer
 
 Esta é uma extensão simples para Chrome que organiza suas abas automaticamente agrupando-as por domínio.
