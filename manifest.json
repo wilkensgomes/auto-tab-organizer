@@ -7,7 +7,9 @@
     "tabs"
   ],
   "icons": {
-    "128": "images/icon.png"
+    "16": "images/icone-extensao/16x16.png",
+    "48": "images/icone-extensao/48x48.png",
+    "128": "images/icone-extensao/128x128.png"
   },
   "background": {
     "service_worker": "background.js"
